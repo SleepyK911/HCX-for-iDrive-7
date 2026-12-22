@@ -1,102 +1,105 @@
 <div align="center">
 
-<img src="hcx-icon.png" alt="HCX app icon" width="96">
+<img src="hcx-icon.png" alt="HCX" width="94">
 
 # HCX for iDrive 7
 
-**华为 HiCar · ICCOA CarLink｜宝马 ID7 有线投屏**  
+**华为 HiCar　·　ICCOA CarLink　·　小米 CarWith**  
 Beyond the Original.
 
-[![平台](https://img.shields.io/badge/platform-BMW%20iDrive%207-14253a)](#运行环境与实测)
-[![连接](https://img.shields.io/badge/connection-USB-2377b7)](#连接与退出)
-[![版本状态](https://img.shields.io/badge/status-0.1.33%20vehicle%20test-c88735)](#安装渠道与发布状态)
+![平台](https://img.shields.io/badge/BMW-iDrive%207%20%2F%20MGU-163556)
+![有线投屏](https://img.shields.io/badge/USB-3%20protocols-117d82)
+![版本](https://img.shields.io/badge/HCX-0.1.51-2377b7)
+![状态](https://img.shields.io/badge/status-technical%20showcase-555d73)
 
-[实车照片](#实车照片) · [功能一览](#功能一览) · [运行环境](#运行环境与实测) · [安装渠道](#安装渠道与发布状态) · [相关项目](#相关项目) · [English](#english)
+[实车图集](#实车图集) · [兼容性](#兼容性) · [界面预览](#界面预览) · [技术思路](#技术思路) · [相关项目](#相关项目) · [English](#english)
 
 </div>
 
-HCX 面向 **BMW iDrive 7（ID7 / MGU）**。接上 USB 数据线，车机可以接收华为 HiCar 或 ICCOA CarLink 的车载桌面，并用中控触屏操作、通过车载音响播放。项目把两种投屏协议放在同一个应用里，默认自动识别，也能指定安卓 CarLink。
+在一辆 **2022 款宝马 X5 40Li** 上，我们用同一块原车中控屏，先后接通了华为、努比亚和小米手机。三条有线通道均已完成 USB 握手、全屏显示和车载音频播放。换回 iPhone，仍可以使用宝马原厂无线 CarPlay。车上的 **Maps On Cluster** 仪表盘地图投屏也得以保留。
 
-> **当前为项目展示与实车内测阶段。** 0.1.33 是内测版本。公开安装包、源码及 MGU Store 导入目录的进展见[安装渠道与发布状态](#安装渠道与发布状态)。
+> **项目现已转入技术展示阶段。** 这里记录实车结果、设计取舍和调试经验。当前没有公开安装包、源码或 MGU Store 下载源，后续是否开放分发尚未决定。
 
-## 实车照片
+## 实车图集
 
-拍摄于 **2022 年宝马 X5 40Li，iDrive 7 0726**。两张照片均为车主实拍。
+同一辆 X5，同一套 iDrive 7（0726）。点击照片可查看大图。
 
-| 华为 HiCar | ICCOA CarLink |
+| 原厂无线 Apple CarPlay | 小米 CarWith · USB 直连 |
 | :---: | :---: |
-| [![HiCar 全屏车载桌面实拍](hicar-bmw-id7.jpg)](hicar-bmw-id7.jpg) | [![CarLink 全屏车载桌面实拍](carlink-bmw-id7.jpg)](carlink-bmw-id7.jpg) |
+| [![宝马原厂无线 CarPlay 主屏](carplay-bmw-id7.jpg)](carplay-bmw-id7.jpg) | [![小米 17 Pro 经 CarLife 有线通道显示 CarWith](carwith-bmw-id7.jpg)](carwith-bmw-id7.jpg) |
+| **华为 HiCar · USB** | **ICCOA CarLink · USB** |
+| [![华为 HiCar 在宝马 ID7 上的全屏桌面](hicar-bmw-id7.jpg)](hicar-bmw-id7.jpg) | [![努比亚手机经 ICCOA CarLink 投屏](carlink-bmw-id7.jpg)](carlink-bmw-id7.jpg) |
+
+**这四张照片中，最值得对照的是第一排。** 左边是原车提供的无线 CarPlay，右边是 HCX 通过 USB 接收的小米 CarWith。两者保留各自的连接方式，按需切换。共存指这些功能在同一辆车上保留可用，不代表两个桌面同时显示、两路音乐同时混音，或三种手机都能把地图直接送到仪表盘。
+
+## 兼容性
+
+| 手机或功能 | 连接方式 | 这辆车上的实测结果 |
+| :--- | :--- | :--- |
+| 华为 Mate 80 Pro Max | HiCar · USB | 已完成握手、画面、声音与触控测试 |
+| 努比亚手机 | ICCOA CarLink · USB | 已完成握手、全屏投影与车载音频播放 |
+| 小米 17 Pro | CarWith · CarLife 4.1 有线通道 | 0.1.50 已完成直连并输出画面和声音，长时间连接仍在验证 |
+| iPhone | BMW 原厂无线 CarPlay | 保留原车入口和无线连接 |
+| Maps On Cluster | 车辆已有的仪表盘地图方案 | 与 HCX 共存，保持原有功能 |
+
+以上结果仅覆盖实际测试过的组合。手机系统、车机固件、USB 数据口和手机开放的车联能力都会影响兼容性。其他安卓设备可手动选择 CarLink 或 CarWith，具体支持情况仍需逐机验证。
 
 ## 界面预览
 
-以下两张由 HCX **0.1.33 应用渲染代码**在开发环境生成。
+以下是用 **HCX 0.1.51** 应用渲染代码在开发环境生成的界面，实车照片见上方图集。
 
 ### 连接首页
 
-USB 连接、停止连接、简要日志、设置与完全退出都在同一页。空闲时不会申请手机投屏接口。
+空闲时 HCX 不占用手机投屏接口。点击「USB 连接」开始检测。投屏中可通过右上角「···」返回菜单，查看简要日志或结束会话。
 
-![HCX 原生连接首页](hcx-home.png)
+![HCX 0.1.51 USB 连接首页](hcx-home.png)
 
 ### 设置与关于
 
-可切换设备识别、声音、画质和帧率。音源诊断、恢复声音和恢复显示各有独立入口。
+连接方式依次为 **自动识别 → HiCar → CarLink → CarWith**。默认根据设备信息选择通道，也可在下一次连接前手动指定。声音、画质、帧率和显示恢复各有独立入口。
 
-![HCX 设置与关于](hcx-settings.png)
+![HCX 0.1.51 设置与关于](hcx-settings.png)
 
-## 功能一览
+## 技术思路
 
-| 功能 | 车机上的表现 |
+### 同一个 USB 口，三条独立的会话路径
+
+| 通道 | 如何接收手机画面 |
 | :--- | :--- |
-| 两种 USB 投屏协议 | 华为 HiCar 与 ICCOA CarLink 独立处理各自的握手和会话 |
-| 全屏与高帧率 | H.264 硬解，高清档可请求 1920 × 720、最高 60 fps；实际画质和帧率取决于协商与设备 |
-| 车载声音 | 投屏音频通过 SmartX 路由到车载音响，内测版提供首播校准与手动恢复 |
-| 触控 | 车机触屏操作手机的投屏界面，右上角「···」返回 HCX 菜单 |
-| 画面恢复 | 首次投屏会重新绑定视频图层，CarLink 可向手机请求关键帧 |
-| 简要日志 | 显示连接阶段、视频队列、关键帧请求和音源状态，便于实车拍照反馈 |
+| HiCar | 建立 USB NCM 数据通路，在独立会话里处理控制、媒体和输入 |
+| CarLink | 通过 Android USB 配件模式建立 ICCOA 会话，分别处理控制、媒体与触控 |
+| CarWith | 选择手机系统提供的 CarLife 有线入口，按通道还原命令、视频、音频和触控数据，无需另装 HCX 手机助手 |
 
-## 运行环境与实测
+自动识别只做首次选择。协议选定后由对应的会话处理连接，退出时释放接口。这样既保留了手动选择能力，也避免几套握手程序同时尝试占用同一部手机。
 
-| 项目 | 当前范围 |
-| :--- | :--- |
-| 车机 | BMW iDrive 7 / MGU，具备 MGU Store 环境 |
-| 手机 | 华为 HiCar 手机，或系统内置兼容 ICCOA CarLink 的安卓手机 |
-| 连接方式 | 车机 USB 数据口与支持数据传输的线缆 |
-| 内测结果 | 两种协议均已在项目车辆上验证有线握手、全屏画面与车载音频 |
-| 实测边界 | 其他车型、车机固件和安卓手机型号仍需分别验证；当前以有线连接为主 |
+### 为什么小米已经出画，还会在一分钟后退出
 
-## 连接与退出
+小米 17 Pro 的首次直连测试里，画面和声音已经正常，随后日志记录了 USB 外层帧异常。一次 USB 读取可能只包含半个包，也可能包含多个包。若在错误的位置读取长度，后续视频数据就可能被当成下一条命令。
 
-1. 插入手机数据线，在 HCX 首页点「USB 连接」。
-2. 按手机提示确认车联。遇到设备识别问题时，在「设置与关于」选择「安卓 · CarLink」，再重新连接。
-3. 投屏时，点右上角「···」回到菜单。可查看简要日志、返回全屏或停止连接。
-4. 要释放会话和 USB 资源，选择「完全退出」。设置里的画质和帧率在下次连接时生效。
+**0.1.51 的改动**集中在接收端。读取超时时保留已完成的字节。进入投屏后，遇到异常帧头会在有限范围内重新核对通道、内外层长度和消息类型，并请求视频关键帧。持续异常仍会停止并释放 USB。模拟测试已覆盖错位及恢复，实车长时间复测仍在进行。
 
-## 安装渠道与发布状态
+### 复用车机的显示和声音能力
 
-**公开安装包尚未上线。** 目前公开的是项目介绍、界面和实车结果。分发前仍需完成第三方组件授权核对和车机身份配置拆分。这里会同步更新实际可用的安装渠道。
-
-| 发布渠道 | 安装包开放后的用法 |
-| :--- | :--- |
-| MGU Store | 在「来源」添加 `SleepyK911/HCX-for-iDrive-7`，选择 **Releases / 发布** |
-| BMW MGU Offline Manager | 在电脑端添加同一个仓库，选择 **发布目录（catalog）**，校验并生成 USB 部署包 |
-| 手动 USB | 从 Releases 取得离线 ZIP，将其中的 `mgu-repo` 放到 U 盘根目录，再由 MGU Store 同时安装 HCX 和 HCX ID7 USB 服务 |
+三条会话共用 H.264 硬件解码、全屏图层、触控坐标映射和 SmartX 音频输出。高清档可请求 **1920 × 720、最高 60 fps**。实际分辨率和帧率以手机协商结果为准。简要日志把收包、解码、显示和音频状态分开，便于判断异常发生在哪一段。
 
 ## 相关项目
 
-- **[RideBili](https://github.com/SleepyK911/RideBili)** 在宝马 ID7 上浏览和播放哔哩哔哩。同一维护者的车机应用。
-- **[BMW MGU Offline Manager](https://github.com/SleepyK911/BMW-MGU-Offline-Manager)** 在 Windows 上管理 MGU Store 来源、比较版本并制作全量或增量 USB 包。
-- **[MGU Store](https://github.com/robertnisipeanu/mgu-store)** 社区车机应用安装与分发平台。
+- [RideBili](https://github.com/SleepyK911/RideBili)　同一作者在 BMW iDrive 7 上的哔哩哔哩应用。
+- [BMW MGU Offline Manager](https://github.com/SleepyK911/BMW-MGU-Offline-Manager)　在 Windows 上管理 MGU Store 来源与离线 USB 包。
+- [MGU Store](https://github.com/robertnisipeanu/mgu-store)　宝马 MGU 社区应用平台。
 
-## 反馈与致谢
+### 参考与致谢
 
-遇到问题时，可在 [Issues](https://github.com/SleepyK911/HCX-for-iDrive-7/issues) 提供车型、iDrive 软件版本、手机型号与系统版本、连接协议、HCX 版本和脱敏的简要日志。
+感谢 [OpenHC](https://github.com/GGBondLab/OpenHC)、[MiAuto](https://github.com/PiggyBackBayonet/MiAuto) 及其 [Gitee 分支](https://gitee.com/guo-zhc/MiAuto)、[OpenCarLink PC](https://github.com/xhcoding1998/Carlink)、[HyperCar](https://github.com/fw867/hypercar) 和 [WheelPlay](https://github.com/fython/wheelplay) 提供的技术参考。
 
-感谢 [GGBondLab/OpenHC](https://github.com/GGBondLab/OpenHC)、[MiAuto](https://github.com/PiggyBackBayonet/MiAuto) 及其 [Gitee 分支](https://gitee.com/guo-zhc/MiAuto)、[OpenCarLink PC](https://github.com/xhcoding1998/Carlink) 和 MGU Store 开发者的工作。
-
-© 2026 Kan Ning。HCX 是独立社区项目，与 BMW、华为及 ICCOA 无官方关联。
+欢迎在 [Issues](https://github.com/SleepyK911/HCX-for-iDrive-7/issues) 交流兼容性观察。附图前请遮挡车架号、配对码、账号及位置等个人信息。
 
 ## English
 
-**HCX for iDrive 7** brings wired Huawei HiCar and ICCOA CarLink projection to BMW iDrive 7 (MGU). The vehicle test build has demonstrated both protocols on a 2022 BMW X5 40Li, with fullscreen projection, vehicle audio and a head-unit touch interface. The high-resolution profile can request up to 1920 × 720 at 60 fps. Actual resolution and refresh depend on the phone and head unit.
+**HCX for iDrive 7** is a technical showcase of wired Huawei HiCar, ICCOA CarLink and Xiaomi CarWith on a 2022 BMW X5 40Li. All three USB paths have demonstrated a handshake, fullscreen projection and vehicle audio. The car retains factory wireless Apple CarPlay and its existing Maps On Cluster setup.
 
-This repository currently contains the project overview, interface previews and vehicle photos. The public install package and MGU Store catalog are pending third-party distribution clearance and separation of receiver identity configuration.
+The Xiaomi 17 Pro connected directly over the CarLife USB transport in 0.1.50. Version 0.1.51 adds bounded recovery for framing errors. Longer in-car testing is pending. There is no public download or release commitment.
+
+---
+
+© 2026 Kan Ning　·　独立社区项目，与 BMW、Apple、华为、小米、百度及 ICCOA 无官方关联。
