@@ -28,7 +28,7 @@ Beyond the Original.
 | :---: | :---: |
 | [![宝马原厂无线 CarPlay 主屏](carplay-bmw-id7.jpg)](carplay-bmw-id7.jpg) | [![小米 17 Pro 经 CarLife 有线通道显示 CarWith](carwith-bmw-id7.jpg)](carwith-bmw-id7.jpg) |
 | **华为 HiCar · USB** | **ICCOA CarLink · USB** |
-| [![华为 HiCar 在宝马 ID7 上的全屏桌面](hicar-bmw-id7.jpg)](hicar-bmw-id7.jpg) | [![努比亚手机经 ICCOA CarLink 投屏](carlink-bmw-id7.jpg)](carlink-bmw-id7.jpg) |
+| [![华为 HiCar 在宝马 ID7 上的全屏桌面](hicar-bmw-id7.jpg)](hicar-bmw-id7.jpg) | [![努比亚 Z60 Ultra 经 ICCOA CarLink 投屏](carlink-bmw-id7.jpg)](carlink-bmw-id7.jpg) |
 
 **这四张照片中，最值得对照的是第一排。** 左边是原车提供的无线 CarPlay，右边是 HCX 通过 USB 接收的小米 CarWith。两者保留各自的连接方式，按需切换。共存指这些功能在同一辆车上保留可用，不代表两个桌面同时显示、两路音乐同时混音，或三种手机都能把地图直接送到仪表盘。
 
