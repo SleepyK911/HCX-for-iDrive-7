@@ -67,13 +67,13 @@ HCX 每次只运行一个有线投屏会话。上述结果不涵盖所有手机�
 
 空闲时 HCX 不占用手机投屏接口。点击「USB 连接」开始检测。投屏中可通过右上角「···」返回菜单，查看简要日志或结束会话。
 
-![HCX 0.1.57 连接首页，正在扫描华为手机](hcx-home.png)
+![HCX 0.1.57 连接首页，正在扫描华为手机](https://raw.githubusercontent.com/SleepyK911/HCX-for-iDrive-7/7874be41c493e3aada9c7c8226daa9e4dd316424/hcx-home.png)
 
 ### 设置与关于
 
 连接方式依次为 **自动识别 → HiCar → CarLink → CarWith**。默认根据设备信息选择通道，也可在下一次连接前手动指定。声音、画质、帧率和显示恢复各有独立入口。
 
-![HCX 0.1.57 设置与关于，显示画质、帧率、连接方式与恢复选项](hcx-settings.png)
+![HCX 0.1.57 设置与关于，显示画质、帧率、连接方式与恢复选项](https://raw.githubusercontent.com/SleepyK911/HCX-for-iDrive-7/7874be41c493e3aada9c7c8226daa9e4dd316424/hcx-settings.png)
 
 ## 技术思路
 
